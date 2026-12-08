@@ -25,30 +25,29 @@
 // 0 <= s.length <= 105
 // s consists of English letters, digits, symbols and spaces.
 
-
 /**
  * @param {string} s
  * @return {number}
  */
 var lengthOfLongestSubstring = function(s) {
-    let arr = s.split("");
-    let inc = [];
-    let max = 0;
+   let low =0;
+   let res =0;
+   let map = new Map();
 
-    for (let i = 0; i < arr.length; i++) {
-
-        if (!inc.includes(arr[i])) {
-            inc.push(arr[i]);
-        } else {
-            let index = inc.indexOf(arr[i]);
-
-            inc.splice(0, index + 1);
-            inc.push(arr[i]);
-        }
-
-        max = Math.max(max, inc.length);
+   for(let high =0;high<s.length;high++){
+    if(map.has(s[high])){
+        map.set(s[high], map.get(s[high])+1)
+    }else{
+        map.set(s[high] ,1);
     }
-
-    return max;
-
+    while(map.get(s[high]) > 1){
+        map.set(s[low], map.get(s[low]) -1);
+        if(map.get(s[low]) === 0){
+            map.delete(s[low]);
+        }
+        low++;
+    }
+    res = Math.max(res,high-low+1)
+   }
+   return res
 };
