@@ -6,8 +6,6 @@
 
 // An array is said to be non-decreasing if each element is greater than or equal to its previous one (if it exists).
 
- 
-
 // Example 1:
 
 // Input: nums = [1,2,3,1,2]
